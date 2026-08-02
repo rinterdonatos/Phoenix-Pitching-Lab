@@ -829,29 +829,52 @@ def upload_video():
             category = request.form.get("category_other", "").strip()
         notes = request.form.get("notes", "").strip()
         entry_date = parse_date(request.form.get("entry_date"))
-        file = request.files.get("video_file")
+        # A lesson/session can produce more than one clip (different angles,
+        # multiple reps, etc.), so the file input accepts multiple files and
+        # every valid one becomes its own video row sharing the same player,
+        # date, title, category, and notes from this one upload.
+        files = [f for f in request.files.getlist("video_file") if f and f.filename]
 
         if not player_id:
             flash("Please choose a player.", "error")
             conn.close()
             return redirect(url_for("upload_video"))
 
-        if not file or not file.filename or not allowed_file(file.filename, ALLOWED_VIDEO_EXT):
-            flash("Please choose a valid video file (mp4, mov, m4v, webm, avi).", "error")
+        if not files:
+            flash("Please choose at least one video file.", "error")
             conn.close()
             return redirect(url_for("upload_video"))
 
-        safe_name = secure_filename(file.filename)
-        stored_filename = f"{datetime.now().strftime('%Y%m%d%H%M%S')}_{safe_name}"
-        file.save(os.path.join(VIDEO_DIR, stored_filename))
+        uploaded_count = 0
+        skipped_names = []
+        for file in files:
+            if not allowed_file(file.filename, ALLOWED_VIDEO_EXT):
+                skipped_names.append(file.filename)
+                continue
 
-        conn.execute(
-            "INSERT INTO videos (player_id, entry_date, title, category, notes, filename) VALUES (?, ?, ?, ?, ?, ?)",
-            (player_id, entry_date, title or safe_name, category, notes, stored_filename),
-        )
+            safe_name = secure_filename(file.filename)
+            stored_filename = f"{datetime.now().strftime('%Y%m%d%H%M%S%f')}_{safe_name}"
+            file.save(os.path.join(VIDEO_DIR, stored_filename))
+
+            conn.execute(
+                "INSERT INTO videos (player_id, entry_date, title, category, notes, filename) VALUES (?, ?, ?, ?, ?, ?)",
+                (player_id, entry_date, title or safe_name, category, notes, stored_filename),
+            )
+            uploaded_count += 1
+
         conn.commit()
         conn.close()
-        flash("Video uploaded.", "success")
+
+        if uploaded_count:
+            msg = f"Uploaded {uploaded_count} video{'s' if uploaded_count != 1 else ''}."
+            if skipped_names:
+                msg += f" Skipped {len(skipped_names)} file(s) with an unsupported type: {', '.join(skipped_names)}."
+            flash(msg, "success")
+        else:
+            flash(
+                f"Couldn't upload any of those files - unsupported type (need mp4, mov, m4v, webm, or avi): {', '.join(skipped_names)}.",
+                "error",
+            )
         return redirect(url_for("player_detail", player_id=player_id))
 
     conn.close()
