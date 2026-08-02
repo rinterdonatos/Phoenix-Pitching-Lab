@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Calendar - Phoenix Pitching Lab{% endblock %}
+{% block content %}
+  <div class="page-title">
+    <h2>Lesson Calendar</h2>
+  </div>
+
+  <div class="calendar-nav">
+    <a class="btn secondary" href="{{ url_for('lesson_calendar', year=prev_year, month=prev_month) }}">&larr; Prev</a>
+    <h3>{{ month_name }} {{ year }}</h3>
+    <a class="btn secondary" href="{{ url_for('lesson_calendar', year=next_year, month=next_month) }}">Next &rarr;</a>
+  </div>
+
+  <div class="calendar-grid">
+    {% for dow in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}
+      <div class="calendar-dow">{{ dow }}</div>
+    {% endfor %}
+
+    {% for week in weeks %}
+      {% for day in week %}
+        {% set iso = day.strftime('%Y-%m-%d') %}
+        <div class="calendar-day {% if day.month != month %}other-month{% endif %} {% if iso == today_iso %}is-today{% endif %}">
+          <div class="calendar-day-num">{{ day.day }}</div>
+          {% for entry in entries_by_date.get(iso, []) %}
+            <div class="calendar-entry" title="{{ entry['message'] }}">
+              <span>{{ entry['message'] }}</span>
+              <form method="POST" action="{{ url_for('delete_calendar_entry', entry_id=entry['id']) }}" onsubmit="return confirm('Remove this lesson day?');">
+                <button type="submit" title="Remove">&times;</button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <div class="section-title">Add a Lesson Day</div>
+  <form class="card-form" method="POST" action="{{ url_for('add_calendar_entry') }}">
+    <div class="field">
+      <label for="entry_date">Date</label>
+      <input type="date" id="entry_date" name="entry_date" value="{{ today_iso }}" required>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <input type="text" id="message" name="message" placeholder="e.g. Jake Thompson - Bullpen, 4pm" required>
+      <div class="hint">Write whatever's useful &mdash; player name, session type, time, anything.</div>
+    </div>
+    <button class="btn" type="submit">Add to Calendar</button>
+  </form>
+{% endblock %}
