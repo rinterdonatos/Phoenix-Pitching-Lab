@@ -24,3 +24,7 @@ Thumbs.db
 
 # Leftover from repo setup, safe to ignore/delete manually
 .git-broken*/
+
+# Leftover from rebranding off the old PV Baseball site
+static/img/pv-logo.png
+templates/_unused_*.html
