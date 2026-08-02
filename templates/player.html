@@ -75,44 +75,55 @@
   {% endif %}
 
   <div class="section-title">Video Timeline</div>
-  {% if videos %}
+  {% if video_groups %}
     <div class="video-list">
-      {% for v in videos %}
-        <div class="video-item" id="video-{{ v['id'] }}">
-          <video controls preload="metadata" src="{{ url_for('static', filename='uploads/videos/' ~ v['filename']) }}"></video>
-          <div class="info">
-            <span class="date-tag">{{ v['entry_date'] }}</span>
-            <h4>{{ v['title'] }}{% if v['category'] %} <span style="color:#6b6564; font-weight:400;">&middot; {{ v['category'] }}</span>{% endif %}</h4>
-            {% if v['notes'] %}<p>{{ v['notes'] }}</p>{% endif %}
-            <form method="POST" action="{{ url_for('delete_video', video_id=v['id']) }}" onsubmit="return confirm('Remove this video?');">
-              <button class="btn danger" type="submit" style="margin-top:6px;">Remove</button>
-            </form>
+      {% for group in video_groups %}
+        <div class="video-item video-group">
+          {% if group.videos | length > 1 %}
+            <div class="video-group-nav">
+              <button type="button" class="video-nav-btn" data-nav="prev" aria-label="Previous video">&larr;</button>
+              <span class="video-nav-count"><span class="video-nav-current">1</span> / {{ group.videos | length }} clips &mdash; {{ group.date }}</span>
+              <button type="button" class="video-nav-btn" data-nav="next" aria-label="Next video">&rarr;</button>
+            </div>
+          {% endif %}
+          {% for v in group.videos %}
+            <div class="video-slide" id="video-{{ v['id'] }}" {% if not loop.first %}style="display:none;"{% endif %}>
+              <video controls preload="metadata" src="{{ url_for('static', filename='uploads/videos/' ~ v['filename']) }}"></video>
+              <div class="info">
+                <span class="date-tag">{{ v['entry_date'] }}</span>
+                <h4>{{ v['title'] }}{% if v['category'] %} <span style="color:#6b6564; font-weight:400;">&middot; {{ v['category'] }}</span>{% endif %}</h4>
+                {% if v['notes'] %}<p>{{ v['notes'] }}</p>{% endif %}
+                <form method="POST" action="{{ url_for('delete_video', video_id=v['id']) }}" onsubmit="return confirm('Remove this video?');">
+                  <button class="btn danger" type="submit" style="margin-top:6px;">Remove</button>
+                </form>
 
-            {% set video_comments = comments_by_video.get(v['id'], []) %}
-            <details class="video-comments" {% if video_comments %}open{% endif %}>
-              <summary>Comments ({{ video_comments | length }})</summary>
-              {% if video_comments %}
-                <div class="comment-list">
-                  {% for c in video_comments %}
-                    <div class="comment">
-                      <div class="comment-meta">{{ c['commenter_name'] }}<span class="comment-time">{{ c['created_at'] | friendly_time }}</span></div>
-                      <div class="comment-body">{{ c['body'] }}</div>
-                      <form method="POST" action="{{ url_for('delete_comment', comment_id=c['id']) }}" onsubmit="return confirm('Delete this comment?');">
-                        <button class="comment-delete" type="submit">Delete</button>
-                      </form>
+                {% set video_comments = comments_by_video.get(v['id'], []) %}
+                <details class="video-comments" {% if video_comments %}open{% endif %}>
+                  <summary>Comments ({{ video_comments | length }})</summary>
+                  {% if video_comments %}
+                    <div class="comment-list">
+                      {% for c in video_comments %}
+                        <div class="comment">
+                          <div class="comment-meta">{{ c['commenter_name'] }}<span class="comment-time">{{ c['created_at'] | friendly_time }}</span></div>
+                          <div class="comment-body">{{ c['body'] }}</div>
+                          <form method="POST" action="{{ url_for('delete_comment', comment_id=c['id']) }}" onsubmit="return confirm('Delete this comment?');">
+                            <button class="comment-delete" type="submit">Delete</button>
+                          </form>
+                        </div>
+                      {% endfor %}
                     </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-              <form class="comment-form" method="POST" action="{{ url_for('add_video_comment', video_id=v['id']) }}">
-                <div class="comment-form-row">
-                  <input type="text" name="commenter_name" placeholder="Your name" required>
-                </div>
-                <textarea name="body" placeholder="What do you see on this clip?" required></textarea>
-                <button class="btn secondary" type="submit">Post Comment</button>
-              </form>
-            </details>
-          </div>
+                  {% endif %}
+                  <form class="comment-form" method="POST" action="{{ url_for('add_video_comment', video_id=v['id']) }}">
+                    <div class="comment-form-row">
+                      <input type="text" name="commenter_name" placeholder="Your name" required>
+                    </div>
+                    <textarea name="body" placeholder="What do you see on this clip?" required></textarea>
+                    <button class="btn secondary" type="submit">Post Comment</button>
+                  </form>
+                </details>
+              </div>
+            </div>
+          {% endfor %}
         </div>
       {% endfor %}
     </div>
@@ -122,6 +133,45 @@
       <a class="btn" href="{{ url_for('upload_video') }}">Add Video</a>
     </div>
   {% endif %}
+
+  <script>
+    // Same-day videos are grouped into one timeline card with Prev/Next
+    // controls instead of one card per clip. This has nothing to do with
+    // the Chart.js velocity charts above, so it runs unconditionally.
+    document.querySelectorAll('.video-group').forEach(function (group) {
+      var slides = Array.prototype.slice.call(group.querySelectorAll('.video-slide'));
+      if (slides.length < 2) return;
+
+      var idx = Math.max(0, slides.findIndex(function (s) { return s.style.display !== 'none'; }));
+      var counter = group.querySelector('.video-nav-current');
+
+      function show(newIdx) {
+        var current = slides[idx].querySelector('video');
+        if (current) current.pause();
+        slides[idx].style.display = 'none';
+        idx = (newIdx + slides.length) % slides.length;
+        slides[idx].style.display = '';
+        if (counter) counter.textContent = idx + 1;
+      }
+
+      var prevBtn = group.querySelector('[data-nav="prev"]');
+      var nextBtn = group.querySelector('[data-nav="next"]');
+      if (prevBtn) prevBtn.addEventListener('click', function () { show(idx - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { show(idx + 1); });
+
+      // If the page links straight to one clip in this group (e.g. after
+      // posting a comment redirects back to #video-<id>), jump to it.
+      if (window.location.hash) {
+        var targetIdx = slides.findIndex(function (s) { return '#' + s.id === window.location.hash; });
+        if (targetIdx !== -1 && targetIdx !== idx) show(targetIdx);
+      }
+    });
+
+    if (window.location.hash) {
+      var target = document.querySelector(window.location.hash);
+      if (target) target.scrollIntoView({ block: 'center' });
+    }
+  </script>
 
   <div class="section-title" id="feedback">Player Feedback</div>
   <div class="feedback-section">

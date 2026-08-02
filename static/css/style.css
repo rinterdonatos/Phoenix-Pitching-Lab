@@ -384,6 +384,9 @@ table.spreadsheet-table tr.avg-row td.spreadsheet-date-col {
   border: 1px solid var(--phx-border);
   border-radius: 12px;
   padding: 16px;
+}
+
+.video-slide {
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 16px;
@@ -408,8 +411,37 @@ table.spreadsheet-table tr.avg-row td.spreadsheet-date-col {
 }
 .video-item .info p { color: var(--phx-gray); font-size: 0.9rem; margin: 6px 0; }
 
+.video-group-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--phx-border);
+}
+
+.video-nav-btn {
+  background: var(--phx-blue);
+  color: var(--phx-white);
+  border: none;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.video-nav-btn:hover { background: var(--phx-blue-dark); }
+
+.video-nav-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--phx-gray);
+}
+
 @media (max-width: 640px) {
-  .video-item { grid-template-columns: 1fr; }
+  .video-slide { grid-template-columns: 1fr; }
 }
 
 .roster-table-btn { margin-bottom: 20px; }

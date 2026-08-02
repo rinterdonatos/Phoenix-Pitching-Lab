@@ -341,6 +341,17 @@ def player_detail(player_id):
         (player_id,),
     ).fetchall()
 
+    # Group same-day videos into one timeline entry so multiple clips from a
+    # single session can be flipped through instead of listed as separate
+    # rows. Videos are already ordered entry_date DESC, so consecutive rows
+    # with the same date land in the same group automatically.
+    video_groups = []
+    for v in videos:
+        if video_groups and video_groups[-1]["date"] == v["entry_date"]:
+            video_groups[-1]["videos"].append(v)
+        else:
+            video_groups.append({"date": v["entry_date"], "videos": [v]})
+
     video_comment_rows = conn.execute(
         "SELECT * FROM comments WHERE player_id = ? AND video_id IS NOT NULL ORDER BY created_at ASC",
         (player_id,),
@@ -408,7 +419,7 @@ def player_detail(player_id):
         player=player,
         category_tables=category_tables,
         velocity_by_stat=velocity_by_stat,
-        videos=videos,
+        video_groups=video_groups,
         comments_by_video=comments_by_video,
         general_comments=general_comments,
     )
