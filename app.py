@@ -317,7 +317,7 @@ def add_player():
         )
         conn.commit()
         conn.close()
-        flash(f"Added {name} to the roster.", "success")
+        flash(f"Added {name} to the player page.", "success")
         return redirect(url_for("index"))
 
     return render_template("add_player.html")
