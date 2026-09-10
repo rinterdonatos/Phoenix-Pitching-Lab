@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Mound HQ pricing</title>
+<desc>Three pricing tiers for Mound HQ: Starter at $80/month for up to 20 players, Growth at $150/month for up to 40 players, and Pro at $295/month for unlimited players, with a $5 per additional player overage.</desc>
+<rect width="1200" height="760" fill="#ffffff"/>
+
+<text x="600" y="56" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#111111">Simple, transparent pricing</text>
+<text x="600" y="86" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" fill="#5c6066">For baseball organizations of every size</text>
+
+<g>
+  <rect x="40" y="130" width="352" height="530" rx="12" fill="#ffffff" stroke="#dfe2e6" stroke-width="1"/>
+  <text x="72" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#111111">Starter</text>
+  <text x="72" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#5c6066">Up to 20 players</text>
+  <text x="72" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" fill="#00468c">$80</text>
+  <text x="158" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#5c6066">/month</text>
+  <text x="72" y="276" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#5c6066">or $799/year (save 17%)</text>
+  <line x1="72" y1="300" x2="360" y2="300" stroke="#dfe2e6" stroke-width="1"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#111111">
+    <text x="72" y="332"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Unlimited video &amp; stat uploads</text>
+    <text x="72" y="362"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>CSV &amp; TrackMan import</text>
+    <text x="72" y="392"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Coach recruiting portal</text>
+    <text x="72" y="422"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>1 admin account</text>
+  </g>
+  <text x="72" y="460" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5c6066">+$6/player over 20</text>
+  <rect x="72" y="580" width="288" height="46" rx="8" fill="#f4f5f7"/>
+  <text x="216" y="608" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#00468c">Get started</text>
+</g>
+
+<g>
+  <rect x="424" y="122" width="352" height="546" rx="12" fill="#ffffff" stroke="#00468c" stroke-width="2"/>
+  <rect x="424" y="122" width="352" height="34" rx="12" fill="#00468c"/>
+  <rect x="424" y="140" width="352" height="16" fill="#00468c"/>
+  <text x="600" y="145" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#ffffff">MOST POPULAR</text>
+  <text x="456" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#111111">Growth</text>
+  <text x="456" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#5c6066">Up to 40 players</text>
+  <text x="456" y="276" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" fill="#00468c">$150</text>
+  <text x="556" y="276" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#5c6066">/month</text>
+  <text x="456" y="300" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#5c6066">or $1,499/year (save 17%)</text>
+  <line x1="456" y1="324" x2="744" y2="324" stroke="#dfe2e6" stroke-width="1"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#111111">
+    <text x="456" y="356"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Everything in Starter</text>
+    <text x="456" y="386"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Custom team branding &amp; logo</text>
+    <text x="456" y="416"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Multiple teams &amp; admins</text>
+    <text x="456" y="446"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Lesson calendar</text>
+  </g>
+  <text x="456" y="476" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5c6066">+$5/player over 40</text>
+  <rect x="456" y="596" width="288" height="46" rx="8" fill="#e85016"/>
+  <text x="600" y="624" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">Get started</text>
+</g>
+
+<g>
+  <rect x="808" y="130" width="352" height="530" rx="12" fill="#ffffff" stroke="#dfe2e6" stroke-width="1"/>
+  <text x="840" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#111111">Pro</text>
+  <text x="840" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#5c6066">Unlimited players</text>
+  <text x="840" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" fill="#00468c">$295</text>
+  <text x="940" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#5c6066">/month</text>
+  <text x="840" y="276" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#5c6066">or $2,999/year (save 15%)</text>
+  <line x1="840" y1="300" x2="1128" y2="300" stroke="#dfe2e6" stroke-width="1"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#111111">
+    <text x="840" y="332"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Everything in Growth</text>
+    <text x="840" y="362"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Unlimited teams &amp; admins</text>
+    <text x="840" y="392"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Priority support</text>
+    <text x="840" y="422"><tspan fill="#e85016" font-weight="700">&#10003; </tspan>Best value past ~70 players</text>
+  </g>
+  <rect x="840" y="580" width="288" height="46" rx="8" fill="#f4f5f7"/>
+  <text x="984" y="608" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#00468c">Get started</text>
+</g>
+
+<text x="600" y="706" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#5c6066">Cancel anytime &#183; no setup fee</text>
+<text x="600" y="732" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#5c6066">Every plan includes video &amp; stat tracking, TrackMan import, and the coach recruiting portal &#8212; free for coaches to browse</text>
+</svg>
